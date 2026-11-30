@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">MiniSOC</title><desc id="desc">A shield and authentication log lines representing cybersecurity model training.</desc>
+<rect width="640" height="360" fill="#16334a"/>
+<path d="M110 64 L182 92 V151 Q182 205 110 241 Q38 205 38 151 V92 Z" fill="#2e6786" stroke="#80d5d0" stroke-width="4"/>
+<path d="M77 145 L101 169 L146 119" fill="none" stroke="#80d5d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#7b9aaa" stroke-width="8" stroke-linecap="round"><path d="M235 95 H550"/><path d="M235 131 H486"/><path d="M235 167 H530"/></g>
+<text x="235" y="244" fill="#fff" font-family="Arial, sans-serif" font-size="56" font-weight="700">MiniSOC</text>
+<text x="40" y="314" fill="#bcd6e1" font-family="Arial, sans-serif" font-size="24">CYBERSECURITY LLM POST-TRAINING</text>
+</svg>

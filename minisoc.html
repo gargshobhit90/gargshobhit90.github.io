@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MiniSOC: fine-tuning Qwen3 with QLoRA and MLX-LM on Apple Silicon, from baseline evaluation to held-out synthetic testing.">
+    <meta name="author" content="Shobhit Garg">
+    <title>Shobhit Garg | MiniSOC</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/jumbotron-narrow.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div id="nav-placeholder">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills pull-right">
+          <!--
+          <li role="presentation" class="active"><a href="index.html">Home</a></li>
+          -->
+          <!--
+          <li role="presentation"><a href="index.html">Home</a></li>
+          -->
+          <li role="presentation"><a href="projects.html">Projects</a></li>
+          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
+          <li role="presentation"><a href="photography.html">Photography</a></li>
+          <li role="presentation"><a href="about.html">About</a></li>
+          <li role="presentation"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Shobhit Garg</h3>
+    </div>
+</div>
+    <main>
+        <p><a href="projects.html">&larr; All projects</a></p>
+        <div class="jumbotron">
+            <p>2026 &middot; APPLIED AI &middot; CYBERSECURITY</p>
+            <h1>MiniSOC</h1>
+            <p class="lead">From a pretrained LLM to a measured authentication-triage model.</p>
+            <p>Qwen3-0.6B &middot; QLoRA &middot; MLX-LM &middot; Apple Silicon</p>
+        </div>
+        <section aria-labelledby="overview">
+            <h2 id="overview">The project</h2>
+            <p>I built MiniSOC to explore LLM post-training for security-event triage. Starting with a 4-bit Qwen3-0.6B model, I used supervised fine-tuning with QLoRA on an Apple Silicon Mac to classify synthetic authentication summaries as benign, suspicious, or needing review. The model returns structured JSON with an attack type, severity, explanation, and recommended investigation step.</p>
+            <p>I took the project through the full experimentation loop: reproducible data generation, supervised fine-tuning, validation, error analysis, revised training, and held-out testing.</p>
+        </section>
+        <section aria-labelledby="journey">
+            <h2 id="journey">The training journey</h2>
+            <ol>
+                <li><strong>Establish a baseline.</strong> The pretrained model classified every validation example as benign, achieving 40% accuracy.</li>
+                <li><strong>Fine-tune and inspect failures.</strong> Early adapters learned output templates but sometimes contradicted the event evidence. Training for 600 updates raised validation accuracy to 80%.</li>
+                <li><strong>Probe irrelevant identifiers.</strong> Replacing only usernames and source IPs changed 16 of 120 validation predictions and corrected 16 errors. This exposed sensitivity to identifiers that should not determine the labels in this synthetic task.</li>
+                <li><strong>Revise data and training.</strong> I randomized training identifiers independently of labels. Accuracy initially fell to 60% at 600 updates; extending training to 1,800 updates, approximately three epochs, raised it to 100%.</li>
+                <li><strong>Freeze and evaluate.</strong> I evaluated the final adapter on reserved test examples and an approved-travel challenge, then spot-checked explanations against the inputs.</li>
+            </ol>
+        </section>
+        <section aria-labelledby="results">
+            <h2 id="results">Measured results</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <caption>Classification accuracy on synthetic authentication examples</caption>
+                    <thead><tr><th scope="col">Evaluation</th><th scope="col">Correct</th><th scope="col">Accuracy</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Pretrained baseline: validation</th><td>48 / 120</td><td>40%</td></tr>
+                        <tr><th scope="row">Final adapter: validation</th><td>120 / 120</td><td>100%</td></tr>
+                        <tr><th scope="row">Final adapter: held-out test</th><td>120 / 120</td><td>100%</td></tr>
+                        <tr><th scope="row">Final adapter: approved-travel challenge</th><td>40 / 40</td><td>100%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The final test result included 48 benign, 48 suspicious, and 24 needs-review examples. All 40 travel-challenge examples were benign.</p>
+        </section>
+        <section aria-labelledby="evaluation">
+            <h2 id="evaluation">Evaluation design and lessons</h2>
+            <p>The dataset contains 600 training, 120 validation, and 120 test examples, plus 40 examples from a withheld approved-travel scenario family. Related event variants stay within a split, and user and IP identities are separated across splits. Fixed seeds, dataset hashes, a pinned model revision, and saved raw predictions make the experiments reproducible.</p>
+            <p>Controlled probes showed why accuracy alone was insufficient: a model could change its answer when only identifiers changed, or return the right label with an unsupported explanation. Six final spot-checks matched the expected classification, attack type, and severity; the travel explanation still omitted the travel-approval evidence.</p>
+            <p><strong>Scope:</strong> these results measure a small, rule-based synthetic benchmark, not production SOC performance. The rows include paired variants, and answers use repeated templates. I also identified missing event-order evidence in the inputs despite reference answers describing failures before success. Broader generalization and explanation grounding remain separate evaluation goals.</p>
+        </section>
+        <section aria-labelledby="next">
+            <h2 id="next">Next experiments</h2>
+            <p>Add explicit event sequences and harder paired scenarios, then investigate reward-based reinforcement learning with verifiable evidence checks. RL is planned; the reported results are from supervised fine-tuning.</p>
+        </section>
+        <p><a href="projects.html" class="btn btn-default">Back to projects</a></p>
+    </main>
+</div>
+</body>
+</html>
