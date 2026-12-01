@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unpublished future-state draft of the Detection Rule Engineer case study.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Shobhit Garg">
+    <title>Shobhit Garg | Detection Rule Engineer — Draft</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/jumbotron-narrow.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div id="nav-placeholder">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills pull-right">
+          <!--
+          <li role="presentation" class="active"><a href="index.html">Home</a></li>
+          -->
+          <!--
+          <li role="presentation"><a href="index.html">Home</a></li>
+          -->
+          <li role="presentation"><a href="projects.html">Projects</a></li>
+          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
+          <li role="presentation"><a href="photography.html">Photography</a></li>
+          <li role="presentation"><a href="about.html">About</a></li>
+          <li role="presentation"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Shobhit Garg</h3>
+    </div>
+</div>
+    <main>
+<p><a href="_drafts/index.html">All unpublished drafts</a></p>
+<div class="alert alert-warning"><strong>Unpublished future-state draft.</strong> This project is not implemented yet. The past-tense copy below describes intended completed work and requires verification before publication.</div>
+<div class="jumbotron"><p>APPLIED AI &middot; CYBERSECURITY</p><h1>Detection Rule Engineer</h1><p class="lead">From a detection hypothesis to a rule tested against event fixtures.</p><p>Structured generation · Rule validation · Event fixtures · Regression evaluation</p></div>
+<section aria-labelledby="overview"><h2 id="overview">The project</h2><p>I built Detection Rule Engineer to explore whether an LLM could turn a security detection hypothesis into a rule whose behavior could be checked. The workflow generated candidate rules, validated their structure, and executed them against labeled fixtures.</p>
+<p>I separated generation from validation and execution. Each candidate carried a detection rationale, expected data fields, and test cases so a plausible-looking rule could be inspected against actual matching behavior.</p>
+</section>
+<section aria-labelledby="journey"><h2 id="journey">The project journey</h2><ol><li><strong>Define the detection task..</strong> I scoped a supported rule format and event schema, then established a manually specified baseline for the same fixture set.</li>
+<li><strong>Generate structured candidates..</strong> I required explicit field mappings and detection conditions rather than accepting free-form rule descriptions.</li>
+<li><strong>Validate before execution..</strong> I checked required fields, syntax, and supported operators before passing candidates to the fixture runner.</li>
+<li><strong>Challenge matching behavior..</strong> I paired positive fixtures with benign lookalikes and boundary cases to expose overly broad conditions and missed detections.</li>
+<li><strong>Evaluate revisions..</strong> I used development failures to revise generation, then evaluated the frozen workflow against held-out fixture families.</li>
+</ol></section>
+<section aria-labelledby="evaluation"><h2 id="evaluation">Evaluation design</h2><p>I measured structural validity, successful execution, positive-fixture detection, benign-fixture matches, and performance against the baseline. I also inspected whether generated explanations matched the rule’s actual conditions. A valid rule and a useful detection were treated as different outcomes.</p><p class="alert alert-info"><strong>Measured results:</strong> to be added after implementation and evaluation. No experiments or outcomes are reported in this draft.</p></section>
+<section aria-labelledby="lessons"><h2 id="lessons">Engineering lessons — draft hypotheses</h2><p>Field-name mismatches and unsupported operators could invalidate an otherwise reasonable detection idea. Explicit schema checks made these failures visible before interpreting detection results.</p>
+<p>Passing the obvious positive example was insufficient. Benign lookalikes and missing-field cases tested whether a rule captured the intended behavior or merely memorized the fixture’s surface details.</p>
+</section>
+<section aria-labelledby="scope"><h2 id="scope">Scope and limitations</h2><p>The experiment covered a bounded rule format, event schema, and fixture collection. Results on labeled fixtures did not measure production false-positive rates or establish deployment readiness. Rules required analyst review before operational use.</p></section>
+
+<p><a href="_drafts/index.html" class="btn btn-default">Back to unpublished drafts</a></p>
+</main></div></body></html>

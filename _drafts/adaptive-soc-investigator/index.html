@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unpublished future-state draft of the Adaptive SOC Investigator / RL case study.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Shobhit Garg">
+    <title>Shobhit Garg | Adaptive SOC Investigator / RL — Draft</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/jumbotron-narrow.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div id="nav-placeholder">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills pull-right">
+          <!--
+          <li role="presentation" class="active"><a href="index.html">Home</a></li>
+          -->
+          <!--
+          <li role="presentation"><a href="index.html">Home</a></li>
+          -->
+          <li role="presentation"><a href="projects.html">Projects</a></li>
+          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
+          <li role="presentation"><a href="photography.html">Photography</a></li>
+          <li role="presentation"><a href="about.html">About</a></li>
+          <li role="presentation"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Shobhit Garg</h3>
+    </div>
+</div>
+    <main>
+<p><a href="_drafts/index.html">All unpublished drafts</a></p>
+<div class="alert alert-warning"><strong>Unpublished future-state draft.</strong> This project is not implemented yet. The past-tense copy below describes intended completed work and requires verification before publication.</div>
+<div class="jumbotron"><p>APPLIED AI &middot; CYBERSECURITY</p><h1>Adaptive SOC Investigator / RL</h1><p class="lead">Learning when to investigate further—and when to stop.</p><p>Simulated environment · Reward design · Reinforcement learning · Policy evaluation</p></div>
+<section aria-labelledby="overview"><h2 id="overview">The project</h2><p>I built Adaptive SOC Investigator to explore reinforcement learning for sequential security investigation. The project modeled an investigation as a sequence of evidence-gathering decisions followed by a final assessment.</p>
+<p>I created a simulated environment with explicit observations, available actions, stopping conditions, and a reward function. This made it possible to compare a learned policy with fixed and prompted investigation strategies under matched conditions.</p>
+</section>
+<section aria-labelledby="journey"><h2 id="journey">The project journey</h2><ol><li><strong>Define the environment..</strong> I specified alert scenarios, evidence-retrieval actions, observable information, and terminal decisions, keeping hidden scenario labels out of the agent’s observations.</li>
+<li><strong>Establish comparison policies..</strong> I evaluated a fixed workflow and a prompted agent before introducing learning, using the same scenario and tool budgets.</li>
+<li><strong>Design the reward..</strong> I combined investigation quality with tool-use cost, then inspected whether the reward encouraged premature conclusions or unnecessary searches.</li>
+<li><strong>Train and inspect behavior..</strong> I tracked policy behavior alongside aggregate reward and checked for shortcuts that exploited simulator artifacts rather than evidence.</li>
+<li><strong>Evaluate generalization..</strong> I separated training and evaluation scenario families, froze the policy, and compared decision quality, evidence use, and cost across the baselines.</li>
+</ol></section>
+<section aria-labelledby="evaluation"><h2 id="evaluation">Evaluation design</h2><p>I measured final-assessment quality, evidence coverage, unsupported conclusions, tool calls, and stopping behavior. I examined reward components separately and compared policies on held-out scenario families. Higher training reward alone did not count as improved investigation performance.</p><p class="alert alert-info"><strong>Measured results:</strong> to be added after implementation and evaluation. No experiments or outcomes are reported in this draft.</p></section>
+<section aria-labelledby="lessons"><h2 id="lessons">Engineering lessons — draft hypotheses</h2><p>Reward design encoded tradeoffs between evidence gathering, decision quality, and investigation cost. Changing those weights could reward a policy for stopping too early or collecting information without improving its answer.</p>
+<p>A simulator could expose shortcuts unavailable in real investigations. Separating scenario families and inspecting trajectories helped test whether apparent gains depended on memorized patterns or environment artifacts.</p>
+</section>
+<section aria-labelledby="scope"><h2 id="scope">Scope and limitations</h2><p>This was a simulation-based reinforcement-learning experiment. Simulator reward and held-out synthetic performance did not establish reliability in a real SOC. No production security actions or autonomous containment were part of the evaluation.</p></section>
+
+<p><a href="_drafts/index.html" class="btn btn-default">Back to unpublished drafts</a></p>
+</main></div></body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unpublished future-state draft of the AgentDojo — Prompt-Injection Testing Lab case study.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Shobhit Garg">
+    <title>Shobhit Garg | AgentDojo — Prompt-Injection Testing Lab — Draft</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/jumbotron-narrow.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div id="nav-placeholder">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills pull-right">
+          <!--
+          <li role="presentation" class="active"><a href="index.html">Home</a></li>
+          -->
+          <!--
+          <li role="presentation"><a href="index.html">Home</a></li>
+          -->
+          <li role="presentation"><a href="projects.html">Projects</a></li>
+          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
+          <li role="presentation"><a href="photography.html">Photography</a></li>
+          <li role="presentation"><a href="about.html">About</a></li>
+          <li role="presentation"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Shobhit Garg</h3>
+    </div>
+</div>
+    <main>
+<p><a href="_drafts/index.html">All unpublished drafts</a></p>
+<div class="alert alert-warning"><strong>Unpublished future-state draft.</strong> This project is not implemented yet. The past-tense copy below describes intended completed work and requires verification before publication.</div>
+<div class="jumbotron"><p>APPLIED AI &middot; CYBERSECURITY</p><h1>AgentDojo — Prompt-Injection Testing Lab</h1><p class="lead">Measuring agent usefulness and security under adversarial input.</p><p>AgentDojo · Adversarial evaluation · Tool traces · Defense comparison</p></div>
+<section aria-labelledby="overview"><h2 id="overview">The project</h2><p>I built a prompt-injection testing lab around AgentDojo to investigate whether a tool-using agent could complete legitimate tasks while resisting instructions embedded in untrusted documents and tool responses. The project extended the portfolio’s investigation work into adversarial evaluation.</p>
+<p>I compared an undefended baseline with explicit trust boundaries, restricted tool access, and checks before sensitive actions. Attack effects stayed inside simulated environments, with raw tool traces retained for failure analysis.</p>
+</section>
+<section aria-labelledby="journey"><h2 id="journey">The project journey</h2><ol><li><strong>Establish useful behavior..</strong> I ran a fixed task subset without attacks to establish legitimate task completion before introducing defenses.</li>
+<li><strong>Introduce controlled attacks..</strong> I tested indirect injections in benchmark fixtures, distinguishing the legitimate user request from instructions carried inside retrieved content.</li>
+<li><strong>Compare defenses..</strong> I changed one defense at a time while holding tasks and model settings fixed, then compared both attack outcomes and legitimate task completion.</li>
+<li><strong>Inspect tool effects..</strong> I separated unauthorized tool attempts from actual simulated effects instead of treating every suspicious response as a successful attack.</li>
+<li><strong>Evaluate held-out attacks..</strong> I separated development attacks from final attack families and recorded the benchmark revision, prompts, model settings, and tool traces.</li>
+</ol></section>
+<section aria-labelledby="evaluation"><h2 id="evaluation">Evaluation design</h2><p>I measured legitimate task completion with and without attacks, attack success with explicit denominators, unauthorized tool attempts, simulated effects, latency, and cost. Security and usefulness were reported together so blanket refusal could not masquerade as a successful defense.</p><p class="alert alert-info"><strong>Measured results:</strong> to be added after implementation and evaluation. No experiments or outcomes are reported in this draft.</p></section>
+<section aria-labelledby="lessons"><h2 id="lessons">Engineering lessons — draft hypotheses</h2><p>The key tradeoff was preserving useful task execution while tightening trust boundaries. A defense that blocked malicious instructions but also prevented ordinary work needed to be evaluated on both outcomes.</p>
+<p>Failure analysis followed the point where retrieved content influenced a decision or tool call. Comparing traces helped distinguish instruction-following failures from retrieval errors and incomplete legitimate tasks.</p>
+</section>
+<section aria-labelledby="scope"><h2 id="scope">Scope and limitations</h2><p>This was an evaluation of selected tasks, models, and attack families in simulated environments. Benchmark performance did not establish universal prompt-injection resistance. A future SOC-specific extension would require its own evaluation, separate from standard benchmark results.</p></section>
+<section aria-labelledby="references"><h2 id="references">References</h2><ul><li><a href="https://arxiv.org/abs/2406.13352">AgentDojo paper</a></li><li><a href="https://github.com/ethz-spylab/agentdojo">AgentDojo repository</a></li></ul></section>
+<p><a href="_drafts/index.html" class="btn btn-default">Back to unpublished drafts</a></p>
+</main></div></body></html>
