@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unpublished future-state draft of the Security Investigation Agent case study.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Shobhit Garg">
+    <title>Shobhit Garg | Security Investigation Agent — Draft</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/jumbotron-narrow.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div id="nav-placeholder">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills pull-right">
+          <!--
+          <li role="presentation" class="active"><a href="index.html">Home</a></li>
+          -->
+          <!--
+          <li role="presentation"><a href="index.html">Home</a></li>
+          -->
+          <li role="presentation"><a href="projects.html">Projects</a></li>
+          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
+          <li role="presentation"><a href="photography.html">Photography</a></li>
+          <li role="presentation"><a href="about.html">About</a></li>
+          <li role="presentation"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Shobhit Garg</h3>
+    </div>
+</div>
+    <main>
+        <p><a href="projects.html">All projects</a></p>
+        <div class="alert alert-warning"><strong>Unpublished future-state draft.</strong> This project is not implemented yet. The past-tense copy below is prepared for review and requires verification before publication.</div>
+        <div class="jumbotron">
+            <p>2026 &middot; APPLIED AI &middot; CYBERSECURITY</p>
+            <h1>Security Investigation Agent</h1>
+            <p class="lead">From a security alert to an evidence-backed investigation.</p>
+            <p>Tool calling &middot; Event retrieval &middot; Structured output &middot; Evaluation</p>
+        </div>
+        <section aria-labelledby="overview">
+            <h2 id="overview">The project</h2>
+            <p>I built Security Investigation Agent to explore tool-using LLMs for security-alert investigation. Starting with authentication alerts, I connected an agent to three read-only tools: <code>search_events</code>, <code>get_host_history</code>, and <code>retrieve_playbook</code>.</p>
+            <p>The agent assembles an event timeline, assesses the alert, and returns a structured investigation report with evidence citations, missing information, and recommended next steps.</p>
+        </section>
+        <section aria-labelledby="journey">
+            <h2 id="journey">The investigation journey</h2>
+            <ol>
+                <li><strong>Establish a baseline.</strong> I built a fixed investigation workflow that retrieves predefined evidence and follows a consistent checklist, providing a comparison for adaptive tool use.</li>
+                <li><strong>Add adaptive investigation.</strong> I gave the agent control over which tool to call next, with limits on tool calls and investigation time.</li>
+                <li><strong>Ground conclusions in evidence.</strong> I required event references for factual claims and separated observed activity from interpretations and unresolved questions.</li>
+                <li><strong>Investigate failure modes.</strong> I examined cases involving incomplete host history, ambiguous authentication patterns, and conflicting signals, checking whether the agent acknowledged uncertainty or produced unsupported explanations.</li>
+                <li><strong>Compare investigation approaches.</strong> I evaluated the agent against the fixed workflow, separating development cases from final evaluation.</li>
+            </ol>
+        </section>
+        <section aria-labelledby="evaluation">
+            <h2 id="evaluation">Evaluation design</h2>
+            <p>I assessed evidence retrieval, unsupported claims, investigation completeness, latency, and cost. The evaluation treated classification and explanation quality as separate concerns: a correct assessment could still contain an unsupported timeline or misleading citation.</p>
+            <p class="alert alert-info"><strong>Measured results:</strong> to be added after implementation and evaluation.</p>
+        </section>
+        <section aria-labelledby="lessons">
+            <h2 id="lessons">Engineering lessons</h2>
+            <p>The central challenge was deciding when additional investigation would improve the answer. Narrow searches could miss relevant context, while broad searches could introduce distracting events. Explicit retrieval boundaries and stopping criteria provided a way to evaluate that tradeoff.</p>
+            <p>Citation quality also required attention beyond checking whether a reference existed. The relevant question was whether the cited event supported the associated claim.</p>
+        </section>
+        <section aria-labelledby="scope">
+            <h2 id="scope">Scope and limitations</h2>
+            <p>The agent operated within a bounded, read-only investigation environment. It did not execute containment actions or modify security systems. Evaluation on curated cases established an experimental comparison; production reliability remained a separate question.</p>
+        </section>
+        <p><a href="projects.html" class="btn btn-default">Back to projects</a></p>
+    </main>
+</div>
+</body>
+</html>
