@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Unpublished future-state draft of the Security Knowledge Retrieval Engine case study.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Shobhit Garg">
+    <title>Shobhit Garg | Security Knowledge Retrieval Engine — Draft</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/jumbotron-narrow.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div id="nav-placeholder">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills pull-right">
+          <!--
+          <li role="presentation" class="active"><a href="index.html">Home</a></li>
+          -->
+          <!--
+          <li role="presentation"><a href="index.html">Home</a></li>
+          -->
+          <li role="presentation"><a href="projects.html">Projects</a></li>
+          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
+          <li role="presentation"><a href="photography.html">Photography</a></li>
+          <li role="presentation"><a href="about.html">About</a></li>
+          <li role="presentation"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Shobhit Garg</h3>
+    </div>
+</div>
+<main>
+<p><a href="_drafts/index.html">All unpublished drafts</a></p>
+<div class="alert alert-warning"><strong>Unpublished future-state draft.</strong> This project is not implemented yet. The past-tense copy below describes intended completed work and requires verification before publication.</div>
+<div class="jumbotron"><p>APPLIED AI &middot; CYBERSECURITY</p><h1>Security Knowledge Retrieval Engine</h1><p class="lead">From investigation questions to source-backed security guidance.</p><p>RAG &middot; Hybrid retrieval &middot; Reranking experiments &middot; Evaluation</p></div>
+<section aria-labelledby="overview"><h2 id="overview">The project</h2>
+<p>I built Security Knowledge Retrieval Engine to explore retrieval-augmented generation for security investigation. Starting with authentication and account-compromise guidance, I created a pipeline that ingests a curated document collection, retrieves supporting passages, and generates answers with source citations.</p>
+<p>I separated retrieval from answer generation so the same evidence interface could support a standalone question-answering workflow and the Security Investigation Agent’s playbook tool. Source metadata, document snapshots, and stable passage identifiers made the evidence inspectable.</p></section>
+<section aria-labelledby="journey"><h2 id="journey">The retrieval journey</h2><ol>
+<li><strong>Define the evidence and questions.</strong> I curated a bounded security corpus and created reviewed questions with supporting-passage labels, separating development questions from held-out evaluation.</li>
+<li><strong>Establish simple baselines.</strong> I compared answers without retrieval with a keyword-search pipeline before introducing embedding-based retrieval.</li>
+<li><strong>Compare retrieval approaches.</strong> I evaluated keyword, embedding, and hybrid retrieval on the same corpus and questions, keeping the answer model and prompt fixed.</li>
+<li><strong>Investigate missing context.</strong> I inspected chunk boundaries, exact terminology, irrelevant passages, and missing evidence, then tested chunking and reranking changes against development failures.</li>
+<li><strong>Freeze and evaluate.</strong> I froze the configuration for held-out evaluation, retained raw retrieval and answer traces, and assessed citation support separately from answer correctness.</li>
+</ol></section>
+<section aria-labelledby="evaluation"><h2 id="evaluation">Evaluation design</h2>
+<p>I measured supporting-passage recall and ranking quality, answer correctness, citation correctness and coverage, and appropriate abstention on unanswerable questions. Retrieval latency, end-to-end latency, and cost were recorded alongside quality.</p>
+<p>Paraphrases of the same evaluation question stayed within a split. The corpus remained searchable by design; the held-out boundary applied to questions and tuning decisions. I distinguished missing retrieval evidence from generation failures despite adequate evidence.</p>
+<p class="alert alert-info"><strong>Measured results:</strong> to be added after implementation and evaluation. No experiment outcomes or performance gains are reported in this draft.</p></section>
+<section aria-labelledby="lessons"><h2 id="lessons">Engineering lessons — draft hypotheses</h2>
+<p>Exact security terms and natural-language descriptions placed different demands on retrieval. Comparing keyword and embedding approaches exposed which queries needed precise matching and which benefited from semantic similarity.</p>
+<p>Chunking could separate guidance from its conditions or exceptions. Stable passage references and source context helped inspect whether a fluent answer actually reflected the underlying guidance.</p>
+<p>More retrieved text was not automatically better. I evaluated additional context and reranking against answer support, latency, and cost rather than assuming they improved every question.</p></section>
+<section aria-labelledby="scope"><h2 id="scope">Scope and limitations</h2>
+<p>The project covered a curated knowledge collection and reviewed investigation questions. It provided cited guidance, not a finding about live incident telemetry. Corpus coverage, source freshness, and evaluation-label quality limited the conclusions; strong performance on this collection did not establish reliability across organizations.</p>
+<p>The retrieval interface was intended for reuse by the Security Investigation Agent. Prompt-injection testing remained a separate portfolio project.</p></section>
+<p><a href="_drafts/index.html" class="btn btn-default">Back to unpublished drafts</a></p>
+</main></div></body></html>
