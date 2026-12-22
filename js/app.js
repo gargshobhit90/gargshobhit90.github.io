@@ -13,7 +13,6 @@ $.get("footer.html", function(data){
   var files = {
     "show-all": "projects-show-all.html",
     "ai-data": "projects-data.html",
-    "computer-vision": "projects-cv.html",
     "web-development": "projects-webdev.html",
     "animation": "projects-animation.html",
     "firmware": "projects-firmware.html"
@@ -25,7 +24,7 @@ $.get("footer.html", function(data){
   function selectCategory() {
     var category = window.location.hash.slice(1);
     // Preserve the earlier category ID as an alias; empty/unknown hashes show all.
-    if (category === "data") category = "ai-data";
+    if (category === "data" || category === "computer-vision") category = "ai-data";
     if (!Object.prototype.hasOwnProperty.call(files, category)) category = "show-all";
 
     var currentRequest = ++requestNumber;

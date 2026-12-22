@@ -6,8 +6,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'projects.html'), 'utf8');
 const code = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
-const slugs = ['show-all', 'ai-data', 'computer-vision', 'web-development', 'animation', 'firmware'];
-const files = ['projects-show-all.html', 'projects-data.html', 'projects-cv.html', 'projects-webdev.html', 'projects-animation.html', 'projects-firmware.html'];
+const slugs = ['show-all', 'ai-data', 'web-development', 'animation', 'firmware'];
+const files = ['projects-show-all.html', 'projects-data.html', 'projects-webdev.html', 'projects-animation.html', 'projects-firmware.html'];
 
 function page(hash = '') {
   let content = 'ALL', listener;
@@ -57,6 +57,7 @@ test('every category has a unique real link and loads the matching fragment', ()
 test('empty and unknown fragments show all; legacy data fragment works', () => {
   for (const hash of ['', '#', '#unknown', '#__proto__']) assert.equal(page(hash).content(), 'ALL');
   assert.equal(page('#data').requests[0].file, 'projects-data.html');
+  assert.equal(page('#computer-vision').requests[0].file, 'projects-data.html');
 });
 
 test('history changes restore selection and stale requests cannot replace it', () => {
@@ -71,7 +72,7 @@ test('history changes restore selection and stale requests cannot replace it', (
   p.requests[1].resolve('STALE FIRMWARE');
   assert.equal(p.content(), 'ALL');
   assert.equal(p.links[0].active, true);
-  assert.equal(p.links[5].attrs['aria-current'], undefined);
+  assert.equal(p.links[4].attrs['aria-current'], undefined);
   p.navigate('#ai-data');
   p.requests[2].resolve('AI DATA');
   assert.equal(p.content(), 'AI DATA');
@@ -82,4 +83,12 @@ test('failed requests display a recovery message for the selected category', () 
   p.requests[0].reject({}, 'error');
   assert.match(p.content(), /role="alert"/);
   assert.match(p.content(), /reload/);
+});
+
+ test('combined AI and Data category includes all five projects', () => {
+  const combined = fs.readFileSync(path.join(root, 'projects-data.html'), 'utf8');
+  assert.equal((combined.match(/<h5>/g) || []).length, 5);
+  for (const title of ['MiniSOC: Cybersecurity LLM', 'Satellite data analysis', 'Object detection: cars', 'Object detection: ships', 'Handwriting recognition: MNIST']) assert.ok(combined.includes(title));
+  assert.ok(!html.includes('id="computer-vision"'));
+  assert.ok(html.includes('AI &amp; Data <span class="badge">5</span>'));
 });
