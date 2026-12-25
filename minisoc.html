@@ -1,50 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="MiniSOC: fine-tuning Qwen3 with QLoRA and MLX-LM on Apple Silicon, from baseline evaluation to held-out synthetic testing.">
-    <meta name="author" content="Shobhit Garg">
-    <title>Shobhit Garg | MiniSOC</title>
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/jumbotron-narrow.css" rel="stylesheet">
-</head>
-<body>
-<div class="container">
-<div id="nav-placeholder">
-    <div class="header clearfix">
-      <nav>
-        <ul class="nav nav-pills pull-right">
-          <!--
-          <li role="presentation" class="active"><a href="index.html">Home</a></li>
-          -->
-          <!--
-          <li role="presentation"><a href="index.html">Home</a></li>
-          -->
-          <li role="presentation"><a href="projects.html">Projects</a></li>
-          <li role="presentation"><a href="techstack.html">Tech Stack</a></li>
-          <li role="presentation"><a href="photography.html">Photography</a></li>
-          <li role="presentation"><a href="about.html">About</a></li>
-          <li role="presentation"><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <h3 class="text-muted">Shobhit Garg</h3>
-    </div>
-</div>
-    <main>
-        <p><a href="projects.html">&larr; All projects</a></p>
-        <div class="jumbotron">
-            <p>2026 &middot; APPLIED AI &middot; CYBERSECURITY</p>
-            <h1>MiniSOC</h1>
-            <p class="lead">From a pretrained LLM to a measured authentication-triage model.</p>
-            <p>Qwen3-0.6B &middot; QLoRA &middot; MLX-LM &middot; Apple Silicon</p>
-        </div>
-        <section aria-labelledby="overview">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniSOC: fine-tuning for security-event triage · Shobhit Garg</title><meta name="description" content="Experiments fine-tuning Qwen3 with QLoRA on synthetic authentication data, including evaluation limits."><meta property="og:title" content="MiniSOC: fine-tuning for security-event triage · Shobhit Garg"><meta property="og:description" content="Experiments fine-tuning Qwen3 with QLoRA on synthetic authentication data, including evaluation limits."><link rel="stylesheet" href="style.css?v=clean-copy"><link rel="canonical" href="https://shobhitgarg.com/minisoc.html"><meta property="og:url" content="https://shobhitgarg.com/minisoc.html"><meta property="og:site_name" content="Shobhit Garg"><meta property="og:type" content="website"><meta property="og:image" content="https://shobhitgarg.com/assets/pilot-300-hours.jpg"><meta name="twitter:card" content="summary"></head><body class="engineering-page minisoc-page"><a class="skip" href="#main">Skip to content</a><div class="shell"><header><a class="name" href="index.html">Shobhit Garg</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="applied-ai.html" aria-current="page">Applied AI</a><a href="experience-and-education.html">Experience &amp; Education</a><a href="flying.html">Flying</a><a href="contact.html">Contact</a></nav></header><main id="main"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="applied-ai.html">Applied AI</a></li><li><a href="applied-ai.html#projects">AI projects</a></li><li><span aria-current="page">MiniSOC</span></li></ol></nav><div class="page-intro"><p class="type top-gap">Project · Applied AI · 2026</p><h1>MiniSOC</h1><p class="muted">Qwen3-0.6B · QLoRA · MLX-LM · Apple Silicon</p></div><div class="engineering-layout"><div class="prose minisoc-case-study engineering-content">        <section aria-labelledby="overview">
             <h2 id="overview">The project</h2>
             <p>I built MiniSOC to explore LLM post-training for security-event triage. Starting with a 4-bit Qwen3-0.6B model, I used supervised fine-tuning with QLoRA on an Apple Silicon Mac to classify synthetic authentication summaries as benign, suspicious, or needing review. The model returns structured JSON with an attack type, severity, explanation, and recommended investigation step.</p>
             <p>I took the project through the full experimentation loop: reproducible data generation, supervised fine-tuning, validation, error analysis, revised training, and held-out testing.</p>
         </section>
-        <section aria-labelledby="journey">
+        <section class="technical-section"><h2 id="pipeline">From event summaries to evaluated decisions</h2><div class="pipeline" aria-label="MiniSOC training and evaluation pipeline"><div><b>01 · Data</b><span>Synthetic authentication summaries</span><small>600 train · 120 validation · 120 test</small></div><div><b>02 · Adaptation</b><span>Frozen 4-bit Qwen3 + trainable LoRA adapters</span><small>MLX-LM on Apple Silicon</small></div><div><b>03 · Output</b><span>Structured triage response</span><small>Classification · severity · explanation</small></div><div><b>04 · Evaluation</b><span>Labels, schema, and controlled probes</span><small>Plus a 40-row travel challenge</small></div></div><p class="small muted">Training updates the adapters, not the quantized base weights. Classification, identifier sensitivity, and explanation grounding are evaluated separately.</p></section><section aria-labelledby="journey">
             <h2 id="journey">The training journey</h2>
             <ol>
                 <li><strong>Establish a baseline.</strong> The pretrained model classified every validation example as benign, achieving 40% accuracy.</li>
@@ -55,7 +14,7 @@
             </ol>
         </section>
         <section aria-labelledby="results">
-            <h2 id="results">Measured results</h2>
+            <h2 id="results">Measured results</h2><figure class="experiment-chart"><figcaption><strong>Five runs, one validation set</strong><span>Accuracy across 120 synthetic examples. Each bar is a separate experiment—not a training-loss curve.</span></figcaption><div class="experiment-row"><div><b>Base</b><span>No adapter</span></div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><strong>40%</strong></div><div class="experiment-row"><div><b>v1</b><span>Original data · 100 updates</span></div><div class="bar-track"><div class="bar-fill" style="width:56.7%"></div></div><strong>56.7%</strong></div><div class="experiment-row"><div><b>v2</b><span>Original data · 600 updates</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>80%</strong></div><div class="experiment-row"><div><b>v3</b><span>Randomized identifiers · 600 updates</span></div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><strong>60%</strong></div><div class="experiment-row"><div><b>v4</b><span>Randomized identifiers · 1,800 updates</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong>100%</strong></div><p class="small muted">Suspicious-class recall: Base 0% · v1 0% · v2 100% · v3 0% · v4 100%. Same validation set; data and training duration vary between runs.</p></figure>
             <div class="table-responsive">
                 <table class="table table-striped">
                     <caption>Classification accuracy on synthetic authentication examples</caption>
@@ -70,7 +29,28 @@
             </div>
             <p>The final test result included 48 benign, 48 suspicious, and 24 needs-review examples. All 40 travel-challenge examples were benign.</p>
         </section>
-        <section aria-labelledby="evaluation">
+        <section class="technical-section"><h2 id="failure">The failure that changed the experiment</h2><p>At 80% validation accuracy, v2 looked promising. But changing only usernames and source IPs corrected 16 errors. The event evidence stayed the same: the model was sensitive to identifiers that should not determine the classification in this task.</p><div class="probe-metrics"><div><strong>16 / 120</strong><span>predictions changed</span></div><div><strong>96 → 112</strong><span>correct labels after replacement</span></div><div><strong>0 / 60</strong><span>flips in the separate 15/16-minute probe</span></div></div><h3>A paired-input diagnostic</h3><p class="small muted">Illustrative pseudocode summarizing the recorded experiment; not an excerpt from the original implementation.</p><pre><code># Illustrative pseudocode for the recorded v2 probe.
+# Replace username AND source IP; keep event evidence fixed.
+original = predict(adapter=&quot;v2&quot;, rows=validation)
+paired = replace_identifiers(validation, user_000_identity)
+changed = predict(adapter=&quot;v2&quot;, rows=paired)
+
+flips = sum(a.label != b.label
+            for a, b in zip(original, changed))
+# Recorded: 16 / 120 flips, all corrections.
+# Accuracy: 96 / 120 -&gt; 112 / 120.</code></pre><p>I then randomized identifiers independently of labels while preserving the 600 training summaries and their labels. Validation files stayed byte-for-byte unchanged. v3 became invariant on the tested identity probe, but its suspicious-class recall was still zero. Consistency was not enough.</p><p>Extending revised-data training from 600 to 1,800 updates produced v4’s 100% validation accuracy. The identifier format also changed during the data revision, so the improvement cannot be attributed solely to removing label–identity correlations. A v4 identity probe was not recorded.</p></section><section class="technical-section"><h2 id="setup">The final training setup</h2><p>The run used an M1 Mac with 64 GB unified memory. A frozen 4-bit base plus adapters made local post-training practical. With batch size 1, 1,800 updates correspond to approximately three passes over 600 training rows.</p><p class="small muted">Recorded settings, shown in YAML-style notation for readability—not a drop-in MLX-LM configuration file.</p><pre><code>model: Qwen/Qwen3-0.6B-MLX-4bit
+revision: 173234aa840d113125e9f2271100ddbaf16c9620
+adapter: adapters/minisoc-v4-identities-1800
+training_data: data-v3
+updates: 1800
+batch_size: 1
+adapted_layers: 4  # last four layers
+learning_rate: 1.0e-5
+max_sequence_length: 1024
+prompt_masking: true
+seed: 42</code></pre><h3>Repeatable inference and evaluation</h3><p>Final evaluation used greedy decoding (temperature 0), a 256-token output limit, thinking disabled, and seed 42. Raw predictions were saved. Dataset hashes and the pinned model revision identify the evaluated inputs and base model.</p><p>Reported schema validity was 100% <em>after stripping Markdown fences</em>. That is different from requiring the raw response itself to be valid JSON.</p><details class="run-manifest"><summary>Dataset fingerprints</summary><pre><code>validation  6a632aca9dae0112429c9739c6c6b21d1ea6c8f4a618cc83da6a1d38a921caaa
+test        d9491eb4518c12ad5ff490c2e696e32c87aa7117535a495cd9f09a2461a83426
+challenge   94d95823ad176adc0dc47af034e55047ed01b6ac4da169aa8588d5b22e4cd138</code></pre></details></section><section aria-labelledby="evaluation">
             <h2 id="evaluation">Evaluation design and lessons</h2>
             <p>The dataset contains 600 training, 120 validation, and 120 test examples, plus 40 examples from a withheld approved-travel scenario family. Related event variants stay within a split, and user and IP identities are separated across splits. Fixed seeds, dataset hashes, a pinned model revision, and saved raw predictions make the experiments reproducible.</p>
             <p>Controlled probes showed why accuracy alone was insufficient: a model could change its answer when only identifiers changed, or return the right label with an unsupported explanation. Six final spot-checks matched the expected classification, attack type, and severity; the travel explanation still omitted the travel-approval evidence.</p>
@@ -80,8 +60,4 @@
             <h2 id="next">Next experiments</h2>
             <p>Add explicit event sequences and harder paired scenarios, then investigate reward-based reinforcement learning with verifiable evidence checks. RL is planned; the reported results are from supervised fine-tuning.</p>
         </section>
-        <p><a href="projects.html" class="btn btn-default">Back to projects</a></p>
-    </main>
-</div>
-</body>
-</html>
+</div><nav class="section-nav engineering-sidebar" aria-label="MiniSOC sections"><span class="sidebar-label">On this page</span><a href="#overview">The project</a><a href="#pipeline">Pipeline</a><a href="#journey">Training journey</a><a href="#results">Results</a><a href="#failure">Failure analysis</a><a href="#setup">Training setup</a><a href="#evaluation">Evaluation &amp; lessons</a><a href="#next">Next experiments</a></nav></div></main><footer><div><a href="contact.html">Say hello</a><a href="https://linkedin.com/in/gargshobhit90" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer></div></body></html>
